@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Sistem Kesiswaan</title>
+  <link rel="stylesheet" href="/assets/css/index.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="var(--primary)"/>
+            <path d="M8 22L14 10L20 18L24 14L28 22H8Z" fill="white" fill-opacity="0.9"/>
+            <circle cx="11" cy="13" r="3" fill="white"/>
+          </svg>
+        </div>
+        <span class="brand-name">SIKESIS</span>
+      </div>
+      <button class="sidebar-close" id="sidebarClose">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="siswa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>Data Siswa</span>
+      </a>
+      <a href="#" class="nav-item" data-page="guru">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>Data Guru</span>
+      </a>
+      <a href="#" class="nav-item" data-page="admin">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>Data Admin</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info" id="userInfo">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div>
+          <strong id="userName">Admin</strong>
+          <span>Administrator</span>
+        </div>
+      </div>
+      <button class="btn-logout" id="btnLogout" title="Logout">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <div class="topbar-title" id="pageTitle">Dashboard</div>
+      <div class="topbar-actions">
+        <span class="topbar-user" id="topbarUser">Admin</span>
+      </div>
+    </header>
+
+    <main class="content" id="mainContent">
+
+      <!-- DASHBOARD PAGE -->
+      <section id="page-dashboard" class="page active">
+        <div class="page-header">
+          <h2>Selamat Datang 👋</h2>
+          <p>Ringkasan data sistem manajemen kesiswaan</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <div class="stat-body">
+              <span>Total Siswa</span>
+              <strong id="statSiswa">—</strong>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div class="stat-body">
+              <span>Total Guru</span>
+              <strong id="statGuru">—</strong>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <div class="stat-body">
+              <span>Total Admin</span>
+              <strong id="statAdmin">—</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-section">
+          <div class="section-title">Distribusi Siswa per Kelas</div>
+          <div id="kelasChart" class="kelas-chart"></div>
+        </div>
+      </section>
+
+      <!-- SISWA PAGE -->
+      <section id="page-siswa" class="page">
+        <div class="page-header">
+          <h2>Data Siswa</h2>
+          <button class="btn-primary" id="btnAddSiswa">+ Tambah Siswa</button>
+        </div>
+        <div class="table-toolbar">
+          <input type="text" id="searchSiswa" placeholder="Cari nama atau NIS..." class="search-input">
+          <select id="filterKelas" class="filter-select">
+            <option value="">Semua Kelas</option>
+          </select>
+        </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>No</th><th>NIS</th><th>Nama Lengkap</th><th>Kelas</th>
+                <th>Gender</th><th>No. HP</th><th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="siswaTableBody">
+              <tr><td colspan="7" class="loading-row">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination" id="siswaPagination"></div>
+      </section>
+
+      <!-- GURU PAGE -->
+      <section id="page-guru" class="page">
+        <div class="page-header">
+          <h2>Data Guru</h2>
+          <button class="btn-primary" id="btnAddGuru">+ Tambah Guru</button>
+        </div>
+        <div class="table-toolbar">
+          <input type="text" id="searchGuru" placeholder="Cari nama atau NIP..." class="search-input">
+        </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>No</th><th>NIP</th><th>Nama Lengkap</th><th>Mata Pelajaran</th>
+                <th>Gender</th><th>No. HP</th><th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="guruTableBody">
+              <tr><td colspan="7" class="loading-row">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination" id="guruPagination"></div>
+      </section>
+
+      <!-- ADMIN PAGE -->
+      <section id="page-admin" class="page">
+        <div class="page-header">
+          <h2>Data Admin</h2>
+          <button class="btn-primary" id="btnAddAdmin">+ Tambah Admin</button>
+        </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr><th>No</th><th>Username</th><th>Dibuat</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="adminTableBody">
+              <tr><td colspan="4" class="loading-row">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Form</h3>
+        <button class="modal-close" id="modalClose">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <form id="modalForm" class="modal-body"></form>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="btnCancel">Batal</button>
+        <button type="button" class="btn-primary" id="btnSave">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div class="modal-overlay" id="confirmOverlay">
+    <div class="modal confirm-modal">
+      <div class="confirm-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
+        </svg>
+      </div>
+      <h3>Hapus Data?</h3>
+      <p id="confirmMsg">Data ini akan dihapus secara permanen.</p>
+      <div class="confirm-actions">
+        <button class="btn-secondary" id="confirmCancel">Batal</button>
+        <button class="btn-danger" id="confirmOk">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/assets/js/index.js"></script>
+</body>
+</html>

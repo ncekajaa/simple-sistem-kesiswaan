@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Sistem Kesiswaan</title>
+  <link rel="stylesheet" href="/assets/css/auth.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-left">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="white" fill-opacity="0.15"/>
+            <path d="M8 22L14 10L20 18L24 14L28 22H8Z" fill="white" fill-opacity="0.9"/>
+            <circle cx="11" cy="13" r="3" fill="white"/>
+          </svg>
+        </div>
+        <span class="brand-name">SIKESIS</span>
+      </div>
+      <div class="auth-hero">
+        <h1>Sistem Manajemen<br>  <span class="underline-animate">Kesiswaan</span></h1>
+        <p>Platform terpusat untuk mengelola data siswa, guru, dan administrasi sekolah secara efisien.</p>
+        <div class="auth-stats">
+          <div class="stat">
+            <strong>Siswa</strong>
+            <span>Data Lengkap</span>
+          </div>
+          <div class="stat">
+            <strong>Guru</strong>
+            <span>Terverifikasi</span>
+          </div>
+          <div class="stat">
+            <strong>Admin</strong>
+            <span>Terpusat</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-right">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h2>Masuk ke Sistem</h2>
+          <p>Pilih peran dan masukkan kredensial Anda</p>
+        </div>
+
+        <div class="role-tabs">
+          <button class="role-tab active" data-role="admin">Admin</button>
+          <button class="role-tab" data-role="guru">Guru</button>
+          <button class="role-tab" data-role="siswa">Siswa</button>
+        </div>
+
+        <form id="loginForm" autocomplete="off">
+          <div class="form-group">
+            <label id="usernameLabel">Username</label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+              <input type="text" id="username" placeholder="Masukkan username" required>
+            </div>
+          </div>
+
+          <div class="form-group" id="passwordGroup">
+            <label>Password</label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <input type="password" id="password" placeholder="Masukkan password">
+              <button type="button" class="toggle-pw" id="togglePw">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="alert" id="alertMsg" style="display:none"></div>
+
+          <button type="submit" class="btn-login" id="btnLogin">
+            <span>Masuk</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </form>
+
+        <p class="auth-note">
+          <span id="loginHint">Login sebagai Admin menggunakan username & password</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/js/auth.js"></script>
+</body>
+</html>

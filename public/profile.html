@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil — Sistem Kesiswaan</title>
+  <link rel="stylesheet" href="/assets/css/profile.css">
+</head>
+<body>
+  <header class="profile-topbar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="var(--primary)"/>
+          <path d="M8 22L14 10L20 18L24 14L28 22H8Z" fill="white" fill-opacity="0.9"/>
+          <circle cx="11" cy="13" r="3" fill="white"/>
+        </svg>
+      </div>
+      <span>SIKESIS</span>
+    </div>
+    <button class="btn-logout" id="btnLogout">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+      Keluar
+    </button>
+  </header>
+
+  <div class="profile-container" id="profileContainer">
+    <div class="profile-loading" id="profileLoading">
+      <div class="spinner"></div>
+      <p>Memuat profil...</p>
+    </div>
+
+    <div class="profile-content" id="profileContent" style="display:none">
+      <div class="profile-hero">
+        <div class="avatar-wrap">
+          <div class="avatar" id="profileAvatar">?</div>
+          <div class="role-badge" id="roleBadge">—</div>
+        </div>
+        <div class="profile-name">
+          <h1 id="profileName">—</h1>
+          <p id="profileSubtitle">—</p>
+        </div>
+      </div>
+
+      <div class="profile-body">
+        <div class="info-card">
+          <div class="info-card-header">Informasi Pribadi</div>
+          <div class="info-grid" id="infoGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/js/profile.js"></script>
+</body>
+</html>
